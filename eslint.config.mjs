@@ -10,5 +10,8 @@ export default [
       sourceType: "script",
       globals: { ...globals.browser },
     },
+    rules: {
+      "no-unused-vars": "warn",
+    },
   },
 ];

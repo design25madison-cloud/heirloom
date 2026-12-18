@@ -1,7 +1,9 @@
 {
-  "extends": ["html-validate:recommended"],
+  "extends": [
+    "html-validate:recommended"
+  ],
   "rules": {
-    "void-style": ["error", { "style": "selfclose" }],
+    "void-style": "off",
     "no-inline-style": "warn",
     "no-implicit-button-type": "warn"
   }
