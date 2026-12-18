@@ -40,6 +40,25 @@ Rules:
 5. If a promotion refuses because a branch has diverged, stop and ask the
    person you are working with. Do not force-push or rewrite history.
 
+## Issues
+
+Work is tracked in GitHub issues. File new ones with the templates in
+`.github/ISSUE_TEMPLATE/`: **Bug report** (labelled `bug`) or **Feature or
+design change** (labelled `enhancement`).
+
+When you work an issue:
+
+- Branch from `develop` and mention the issue in the pull request
+  ("Part of #12").
+- Use the issue's **Done when** list as your acceptance checks, and show them
+  in the local demo.
+- `Closes #12` in a pull request does nothing here, because pull requests
+  merge into `develop`, not the default branch (`main`). Close the issue by
+  hand once the change is live on heirloomhealth.com, with a comment naming
+  the commit that shipped it.
+- Issues are public. Never paste personal details, waitlist data,
+  passwords or keys into them.
+
 ## Demo before production (required for agents)
 
 Before promoting anything to production, an agent must show the change to
