@@ -1,0 +1,35 @@
+name: Promote staging to production
+
+# Run from the Actions tab: "Promote staging to production" > "Run workflow".
+# Moves main to staging; GitHub Pages then publishes main to
+# heirloomhealth.com, and this workflow waits until it has.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Exact staging commit to promote (blank = latest staging)
+        required: false
+        default: ""
+      reason:
+        description: Why (shows in the run summary)
+        required: true
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  checks: read
+  pages: write
+
+jobs:
+  promote:
+    uses: ./.github/workflows/promote.yml
+    with:
+      source_branch: staging
+      target_branch: main
+      sha: ${{ inputs.sha }}
+      reason: ${{ inputs.reason }}
+      rebuild_pages: true

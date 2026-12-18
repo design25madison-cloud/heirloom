@@ -1,0 +1,11 @@
+# GitHub Pages (Jekyll) settings. Only used to keep tooling files off the
+# public site; the page itself is plain HTML and is copied as-is.
+exclude:
+  - package.json
+  - package-lock.json
+  - node_modules
+  - scripts
+  - README.md
+  - eslint.config.mjs
+  - lychee.toml
+  - lighthouserc.json

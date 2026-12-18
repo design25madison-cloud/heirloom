@@ -1,0 +1,20 @@
+{
+  "name": "heirloom-site",
+  "private": true,
+  "description": "Marketing site for heirloomhealth.com (GitHub Pages, served from main).",
+  "scripts": {
+    "validate:html": "html-validate index.html",
+    "lint:css": "stylelint styles.css",
+    "lint:js": "eslint main.js",
+    "lint": "npm run validate:html && npm run lint:css && npm run lint:js",
+    "serve": "sh scripts/serve.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "html-validate": "^9.0.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-recommended": "^16.0.0"
+  }
+}

@@ -1,0 +1,95 @@
+name: CI
+
+# Runs on every push to develop and on every pull request into
+# develop, staging or main. The promote workflows only move a commit
+# whose "CI Required" check passed.
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop, staging, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: HTML, CSS and JS checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install tools
+        run: npm install --no-audit --no-fund
+      - name: HTML validity
+        run: npm run validate:html
+      - name: CSS lint
+        run: npm run lint:css
+      - name: JS lint
+        run: npm run lint:js
+
+  links:
+    name: Broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links and asset references
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --root-dir "${{ github.workspace }}" --no-progress index.html
+          fail: true
+
+  workflows:
+    name: Workflow checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: actionlint
+        run: |
+          set -euo pipefail
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color
+
+  lighthouse:
+    # Report only: scores are posted as a link in the job summary and do
+    # not block CI or promotion.
+    name: Lighthouse report
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+  required:
+    name: CI Required
+    needs: [lint, links, workflows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aggregate CI result
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          LINKS_RESULT: ${{ needs.links.result }}
+          WORKFLOWS_RESULT: ${{ needs.workflows.result }}
+        run: |
+          echo "lint=$LINT_RESULT links=$LINKS_RESULT workflows=$WORKFLOWS_RESULT"
+          for r in "$LINT_RESULT" "$LINKS_RESULT" "$WORKFLOWS_RESULT"; do
+            case "$r" in
+              success) ;;
+              *) echo "::error::a CI job did not succeed (result='$r')"; exit 1 ;;
+            esac
+          done
+          echo "CI Required = success"

@@ -1,0 +1,162 @@
+name: Promote (shared)
+
+# Fast-forwards one branch to another. Called by promote-staging.yml
+# (develop -> staging) and promote-main.yml (staging -> main).
+#
+# It refuses unless:
+#   - the commit being promoted has a green "CI Required" check (it waits
+#     up to 15 minutes if CI is still running), and
+#   - the target can be fast-forwarded (no commits pushed straight to it).
+#
+# It pushes with the workflow's own GITHUB_TOKEN. GitHub never lets that
+# token change files under .github/workflows/, so a promotion that
+# includes a workflow change fails at the push step. Promote those by
+# hand: `git push origin develop:staging` / `git push origin staging:main`.
+
+on:
+  workflow_call:
+    inputs:
+      source_branch:
+        type: string
+        required: true
+      target_branch:
+        type: string
+        required: true
+      sha:
+        type: string
+        required: false
+        default: ""
+      reason:
+        type: string
+        required: false
+        default: ""
+      rebuild_pages:
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  checks: read
+  pages: write
+
+jobs:
+  promote:
+    name: Promote ${{ inputs.source_branch }} to ${{ inputs.target_branch }}
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_BRANCH: ${{ inputs.source_branch }}
+      TARGET_BRANCH: ${{ inputs.target_branch }}
+      REQUESTED_SHA: ${{ inputs.sha }}
+      REASON: ${{ inputs.reason }}
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve the commit to promote
+        id: resolve
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --prune origin "$SOURCE_BRANCH" "$TARGET_BRANCH"
+          source_tip="$(git rev-parse "origin/$SOURCE_BRANCH")"
+          target_sha="$(git rev-parse "origin/$TARGET_BRANCH")"
+          if [ -n "$REQUESTED_SHA" ]; then
+            promote_sha="$(git rev-parse --verify "${REQUESTED_SHA}^{commit}")" || {
+              echo "::error::'$REQUESTED_SHA' is not a commit in this repository."; exit 1; }
+            git merge-base --is-ancestor "$promote_sha" "$source_tip" || {
+              echo "::error::$promote_sha is not on $SOURCE_BRANCH."; exit 1; }
+          else
+            promote_sha="$source_tip"
+          fi
+          if [ "$promote_sha" = "$target_sha" ]; then
+            echo "::notice::$TARGET_BRANCH is already at $promote_sha. Nothing to promote."
+            echo "noop=true" >> "$GITHUB_OUTPUT"
+          else
+            git merge-base --is-ancestor "$target_sha" "$promote_sha" || {
+              echo "::error::$TARGET_BRANCH ($target_sha) has commits that are not on $SOURCE_BRANCH, so it cannot be fast-forwarded. Someone pushed straight to $TARGET_BRANCH; merge it back into $SOURCE_BRANCH first."; exit 1; }
+            echo "noop=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "promote_sha=$promote_sha" >> "$GITHUB_OUTPUT"
+          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
+          echo "Promoting $SOURCE_BRANCH $promote_sha onto $TARGET_BRANCH $target_sha"
+
+      - name: Wait for a green "CI Required" check on that commit
+        if: steps.resolve.outputs.noop == 'false'
+        env:
+          SHA: ${{ steps.resolve.outputs.promote_sha }}
+        run: |
+          set -euo pipefail
+          deadline=$(( $(date +%s) + 900 ))
+          while :; do
+            # Query failures stop the run instead of reading as "not found".
+            runs="$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=CI%20Required&per_page=100")"
+            status="$(jq -r '[.check_runs[]] | sort_by(.started_at) | last | .status // "missing"' <<<"$runs")"
+            conclusion="$(jq -r '[.check_runs[]] | sort_by(.started_at) | last | .conclusion // ""' <<<"$runs")"
+            if [ "$status" = "completed" ]; then
+              if [ "$conclusion" = "success" ]; then
+                echo "CI Required passed on $SHA."; break
+              fi
+              echo "::error::CI Required finished as '$conclusion' on $SHA. Fix it on develop before promoting."; exit 1
+            fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::error::No finished CI Required check on $SHA after 15 minutes (latest status: $status). CI only runs on pushes to develop, so the commit must have come through develop."; exit 1
+            fi
+            echo "CI Required on $SHA is '$status'; waiting 20s"
+            sleep 20
+          done
+
+      - name: Fast-forward ${{ inputs.target_branch }}
+        if: steps.resolve.outputs.noop == 'false'
+        env:
+          SHA: ${{ steps.resolve.outputs.promote_sha }}
+        run: |
+          set -euo pipefail
+          if ! out="$(gh api -X PATCH "repos/$REPO/git/refs/heads/$TARGET_BRANCH" -f sha="$SHA" -F force=false 2>&1)"; then
+            echo "::error::Could not move $TARGET_BRANCH: $out"
+            if grep -qi workflow <<<"$out"; then
+              echo "::error::This promotion includes a change under .github/workflows/, which the workflow token is not allowed to push. Promote it by hand: git push origin $SOURCE_BRANCH:$TARGET_BRANCH"
+            fi
+            exit 1
+          fi
+          echo "$TARGET_BRANCH is now at $SHA."
+
+      # A push made with the workflow token may not start a GitHub Pages
+      # build on its own, so ask for one and wait until it has published
+      # this exact commit.
+      - name: Publish to heirloomhealth.com
+        if: inputs.rebuild_pages && steps.resolve.outputs.noop == 'false'
+        env:
+          SHA: ${{ steps.resolve.outputs.promote_sha }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "::warning::Could not request a Pages build; waiting for GitHub to start one on its own."
+          deadline=$(( $(date +%s) + 600 ))
+          while :; do
+            build="$(gh api "repos/$REPO/pages/builds/latest")"
+            b_status="$(jq -r .status <<<"$build")"; b_commit="$(jq -r .commit <<<"$build")"
+            if [ "$b_commit" = "$SHA" ] && [ "$b_status" = "built" ]; then
+              echo "heirloomhealth.com is serving $SHA."; break
+            fi
+            if [ "$b_commit" = "$SHA" ] && [ "$b_status" = "errored" ]; then
+              echo "::error::The GitHub Pages build for $SHA failed: $(jq -r '.error.message // "no message"' <<<"$build")"; exit 1
+            fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::error::No finished Pages build for $SHA after 10 minutes (latest: $b_status on $b_commit)."; exit 1
+            fi
+            echo "Pages build: $b_status on ${b_commit:0:7}; waiting 15s"
+            sleep 15
+          done
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Promote $SOURCE_BRANCH → $TARGET_BRANCH"
+            echo "- by: \`$GITHUB_ACTOR\`"
+            echo "- from: \`${{ steps.resolve.outputs.target_sha }}\`"
+            echo "- to: \`${{ steps.resolve.outputs.promote_sha }}\`"
+            echo "- reason: ${REASON:-(none given)}"
+          } >> "$GITHUB_STEP_SUMMARY"
