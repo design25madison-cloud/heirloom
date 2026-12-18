@@ -37,6 +37,9 @@ jobs:
       - name: JS lint
         if: success() || failure()
         run: npm run lint:js
+      - name: Site metadata (JSON-LD, sitemap, robots, llms.txt)
+        if: success() || failure()
+        run: python3 scripts/check_site_meta.py
 
   links:
     name: Broken links

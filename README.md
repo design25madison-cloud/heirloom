@@ -51,6 +51,8 @@ sh scripts/serve.sh       # http://localhost:8000
 
 - **HTML validity** (html-validate), **CSS lint** (stylelint), **JS lint** (eslint)
 - **Broken links**: every link and asset reference in `index.html` (lychee)
+- **Site metadata**: JSON-LD, sitemap, robots.txt and llms.txt are valid and
+  point at real files (`scripts/check_site_meta.py`)
 - **Workflow checks** (actionlint)
 - **Lighthouse report**: performance, accessibility, SEO scores. Report only;
   it never blocks.

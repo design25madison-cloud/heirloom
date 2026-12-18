@@ -91,6 +91,24 @@ npm run lint
 Existing style findings in the page are reported as warnings, not failures.
 Don't add new ones; fix them when you touch the code nearby.
 
+## Search and agent metadata
+
+The site ships the basics for search engines and AI agents:
+
+- `<head>` in `index.html`: description, canonical URL, Open Graph and
+  Twitter preview tags (image: `assets/og-image.jpg`, 1200x630), favicon,
+  and a JSON-LD block (Organization, WebSite, WebPage, Service).
+- `robots.txt`, `sitemap.xml`, and `llms.txt` (a plain-language summary
+  for AI agents, per https://llmstxt.org).
+
+Keep them true to the page. When you change what the page says, update the
+description, JSON-LD and `llms.txt` to match, and bump `<lastmod>` in
+`sitemap.xml`. Add any new public page to the sitemap. Do not add review or
+rating markup for testimonials, and do not state prices, service areas or
+launch dates that the page does not publish. CI runs
+`scripts/check_site_meta.py` to confirm the JSON-LD and sitemap parse and
+that every absolute heirloomhealth.com link points at a real file.
+
 ## Conventions
 
 - Plain HTML, CSS and JS. Don't add a framework or build step without asking.
