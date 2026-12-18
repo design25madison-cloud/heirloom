@@ -8,10 +8,10 @@ name: Promote (shared)
 #     up to 15 minutes if CI is still running), and
 #   - the target can be fast-forwarded (no commits pushed straight to it).
 #
-# It pushes with the workflow's own GITHUB_TOKEN. GitHub never lets that
-# token change files under .github/workflows/, so a promotion that
-# includes a workflow change fails at the push step. Promote those by
-# hand: `git push origin develop:staging` / `git push origin staging:main`.
+# It moves the branch with the workflow's own GITHUB_TOKEN. Fast-forwarding
+# to a commit that changes .github/workflows/ has worked, but if GitHub
+# refuses one for touching workflow files, the push step says so; promote
+# by hand: `git push origin develop:staging` / `git push origin staging:main`.
 
 on:
   workflow_call:

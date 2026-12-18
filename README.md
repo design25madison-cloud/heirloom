@@ -32,8 +32,8 @@ fast-forward, so a direct push blocks the next promotion.
    until heirloomhealth.com is serving the new commit.
 
 Both promotions refuse a commit whose **CI Required** check is not green.
-A promotion that includes a change to `.github/workflows/` cannot be pushed
-by the workflow; push it by hand instead:
+If GitHub ever refuses a promotion because it touches `.github/workflows/`,
+the run says so; push it by hand instead:
 `git push origin develop:staging`, then `git push origin staging:main`.
 
 ## Preview locally
