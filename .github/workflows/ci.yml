@@ -32,8 +32,10 @@ jobs:
       - name: HTML validity
         run: npm run validate:html
       - name: CSS lint
+        if: success() || failure()
         run: npm run lint:css
       - name: JS lint
+        if: success() || failure()
         run: npm run lint:js
 
   links:
