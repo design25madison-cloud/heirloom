@@ -4,7 +4,10 @@ The marketing site for Heirloom: plain HTML, CSS and JS (`index.html`,
 `styles.css`, `main.js`, `assets/`). GitHub Pages publishes the `main`
 branch to https://heirloomhealth.com.
 
-The app is a separate repo (25Madison/heirloom).
+The product app is a separate project and is not in this repo.
+
+This repo is public: don't commit secrets or private information.
+Contributors and AI agents: read [AGENTS.md](AGENTS.md) first.
 
 ## Branches
 
@@ -14,7 +17,8 @@ The app is a separate repo (25Madison/heirloom).
 | `staging` | The next release, for review before it goes live. Not deployed; preview it locally. |
 | `main`    | Live. Whatever is here is on heirloomhealth.com within a minute or two. |
 
-Don't push straight to `main` or `staging`; the promote workflows can only
+Work flows one way: feature branch → `develop` → `staging` → `main`.
+Don't push straight to `main` or `staging`; the promote workflows only
 fast-forward, so a direct push blocks the next promotion.
 
 ## Making a change
@@ -22,7 +26,8 @@ fast-forward, so a direct push blocks the next promotion.
 1. Branch from `develop`, make the change, open a pull request into `develop`.
 2. CI runs (see below). Merge when it is green.
 3. Actions tab > **Promote develop to staging** > Run workflow.
-4. Preview staging locally (below) and check it.
+4. Preview staging locally (below) and check it. Agents must demo it to
+   the person they're working with and get an OK before step 5.
 5. Actions tab > **Promote staging to production** > Run workflow. It waits
    until heirloomhealth.com is serving the new commit.
 
