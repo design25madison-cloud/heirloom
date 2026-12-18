@@ -39,6 +39,7 @@ permissions:
   contents: write
   checks: read
   pages: write
+  actions: read
 
 jobs:
   promote:
@@ -123,30 +124,42 @@ jobs:
           fi
           echo "$TARGET_BRANCH is now at $SHA."
 
-      # A push made with the workflow token may not start a GitHub Pages
-      # build on its own, so ask for one and wait until it has published
-      # this exact commit.
+      # Wait for GitHub's own "pages-build-deployment" run for this commit.
+      # Moving main starts one. Only if none appears within 90 seconds do we
+      # request a build: asking while one is already starting makes a
+      # duplicate that GitHub cancels, and the Pages build-status API then
+      # misreports the commit as errored. So the deployment run, not that
+      # API, is what this step trusts.
       - name: Publish to heirloomhealth.com
         if: inputs.rebuild_pages && steps.resolve.outputs.noop == 'false'
         env:
           SHA: ${{ steps.resolve.outputs.promote_sha }}
         run: |
           set -euo pipefail
-          gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "::warning::Could not request a Pages build; waiting for GitHub to start one on its own."
-          deadline=$(( $(date +%s) + 600 ))
+          start=$(date +%s); requested=false
           while :; do
-            build="$(gh api "repos/$REPO/pages/builds/latest")"
-            b_status="$(jq -r .status <<<"$build")"; b_commit="$(jq -r .commit <<<"$build")"
-            if [ "$b_commit" = "$SHA" ] && [ "$b_status" = "built" ]; then
-              echo "heirloomhealth.com is serving $SHA."; break
+            # Query failures stop the run instead of reading as "no runs".
+            runs="$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&per_page=50" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment") | {status, conclusion}]')"
+            total="$(jq length <<<"$runs")"
+            ok="$(jq '[.[] | select(.conclusion == "success")] | length' <<<"$runs")"
+            open="$(jq '[.[] | select(.status != "completed")] | length' <<<"$runs")"
+            if [ "$ok" -gt 0 ]; then
+              echo "GitHub Pages deployed $SHA; heirloomhealth.com is serving it."; break
             fi
-            if [ "$b_commit" = "$SHA" ] && [ "$b_status" = "errored" ]; then
-              echo "::error::The GitHub Pages build for $SHA failed: $(jq -r '.error.message // "no message"' <<<"$build")"; exit 1
+            if [ "$total" -gt 0 ] && [ "$open" -eq 0 ]; then
+              echo "::error::Every GitHub Pages deployment for $SHA finished without success: $(jq -c '[.[].conclusion]' <<<"$runs"). See the pages-build-deployment runs in the Actions tab."; exit 1
             fi
-            if [ "$(date +%s)" -ge "$deadline" ]; then
-              echo "::error::No finished Pages build for $SHA after 10 minutes (latest: $b_status on $b_commit)."; exit 1
+            elapsed=$(( $(date +%s) - start ))
+            if [ "$total" -eq 0 ] && [ "$elapsed" -ge 90 ] && [ "$requested" = false ]; then
+              echo "No Pages deployment started for $SHA after 90s; requesting a build."
+              gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "::warning::Could not request a Pages build."
+              requested=true
             fi
-            echo "Pages build: $b_status on ${b_commit:0:7}; waiting 15s"
+            if [ "$elapsed" -ge 600 ]; then
+              echo "::error::No successful GitHub Pages deployment for $SHA after 10 minutes ($total run(s) seen)."; exit 1
+            fi
+            echo "Pages deployment for ${SHA:0:7}: $total run(s), $open still running; waiting 15s"
             sleep 15
           done
 
