@@ -24,6 +24,7 @@ permissions:
   contents: write
   checks: read
   pages: write
+  actions: read
 
 jobs:
   promote:
