@@ -70,9 +70,10 @@ gh workflow run promote-staging.yml
 gh workflow run promote-main.yml -f reason="what is going live"
 ```
 
-**Exception:** GitHub does not allow a workflow to push changes to files in
-`.github/workflows/`. When a release includes such a change, promote by hand
-with fast-forward pushes, in order, after CI is green on `develop`:
+**Fallback:** the promote workflows have successfully promoted releases that
+change `.github/workflows/`. If GitHub ever refuses one (the run's error says
+the workflow token may not touch workflow files), promote by hand with
+fast-forward pushes, in order, after CI is green on `develop`:
 
 ```sh
 git push origin develop:staging
