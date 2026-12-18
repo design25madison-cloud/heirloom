@@ -21,6 +21,11 @@ Work flows one way: feature branch → `develop` → `staging` → `main`.
 Don't push straight to `main` or `staging`; the promote workflows only
 fast-forward, so a direct push blocks the next promotion.
 
+## Reporting bugs and requesting changes
+
+Open an issue and pick **Bug report** or **Feature or design change**. The
+repo is public, so leave out personal details, passwords and keys.
+
 ## Making a change
 
 1. Branch from `develop`, make the change, open a pull request into `develop`.

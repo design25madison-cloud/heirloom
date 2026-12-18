@@ -1,0 +1,77 @@
+name: Feature or design change
+description: Add something to the site, or change its content, copy, or design.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the outcome you want; the person or agent building it will
+        work out the details. This repo is **public**: don't include personal
+        details, passwords, keys, or anything not ready to be seen.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want, and why?
+      description: The change and the reason for it.
+      placeholder: Use the new logo from the Brand Identity Kit so the site matches the app.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where on the site?
+      multiple: true
+      options:
+        - Navigation / header
+        - Hero (top of page)
+        - About
+        - How it works
+        - See what fits you (families / nurses / caregivers)
+        - Why Heirloom
+        - Testimonials
+        - Waitlist form
+        - Footer
+        - Whole site (fonts, colours, logo)
+        - New page or section
+        - Link previews, search results, or metadata
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of change
+      options:
+        - Copy / text
+        - Visual design (fonts, colours, layout, images)
+        - New section or page
+        - Form or interaction
+        - Search, sharing, or metadata
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How we'll know it's finished. One line per check.
+      placeholder: |
+        - The new logo shows in the header and footer on desktop and phone
+        - The browser tab icon uses the new icon
+    validations:
+      required: true
+
+  - type: textarea
+    id: assets
+    attributes:
+      label: Designs, copy, or files
+      description: Drag in mockups, images, or final copy, or link to them (for example a Figma frame).
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Not part of this change
+      description: Optional. Anything that should stay as it is.
