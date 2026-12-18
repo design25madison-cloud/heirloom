@@ -1,0 +1,29 @@
+# Heirloom
+
+> Heirloom is nurse-led concierge home care. Each family gets one dedicated registered nurse (RN) who leads their loved one's care at home: assessing needs, building a personalized care plan, and selecting, training and supervising the caregivers who provide day-to-day support. Heirloom is pre-launch and taking waitlist sign-ups.
+
+The website is a single page: https://heirloomhealth.com/
+
+## How it works
+
+1. Personal assessment: the nurse learns the person's health, routines, preferences and goals, and builds a care plan.
+2. Care team: the nurse selects, trains and guides caregivers for personal care, meals, companionship and activities.
+3. Ongoing support: regular check-ins; the nurse watches for changes, adjusts the plan, and coordinates with the family and healthcare providers.
+
+## Who it is for
+
+- Families: aging adults who want to stay at home; families managing care from near or far; transitions after a hospital stay or a decline in health. Includes a dedicated nurse, care coordination, clinical oversight, regular updates, personalized planning and daily living support.
+- Nurses: experienced RNs who want to lead their own home care practice. Heirloom provides patient acquisition, caregiver recruiting, scheduling, billing, payroll, compliance and credentialing.
+- Caregivers: caregivers and aides who want nurse mentorship, on-the-job training and a path to advance.
+
+## Key pages
+
+- [Home](https://heirloomhealth.com/): overview of the service
+- [How it works](https://heirloomhealth.com/#hiw)
+- [For families, nurses and caregivers](https://heirloomhealth.com/#fit)
+- [Join the waitlist](https://heirloomhealth.com/#waitlist): families, nurses and caregivers can sign up to hear when Heirloom launches near them
+
+## Notes for agents
+
+- Heirloom has not launched. Do not state prices, service areas or availability; none are published.
+- The only way to get in touch on this site is the waitlist form.
