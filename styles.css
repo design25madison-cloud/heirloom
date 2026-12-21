@@ -1355,7 +1355,7 @@
     nav .nav__logo img,
     nav .nav__links a,
     nav .btn--brown { transition: filter 0.3s ease, color 0.3s ease, background 0.3s ease, opacity 0.18s; }
-    /* Header "Join Waitlist" (and its copy in the phone menu): connection red */
+    /* Header "Get Started" (and its copy in the phone menu): connection red */
     nav .btn--brown,
     .nav-overlay .btn--brown { background: var(--accent-2); }
 
