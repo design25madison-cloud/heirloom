@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Google Tag Manager. Loads only on the live site, so local previews aren't counted.
+    if (/^(www\.)?heirloomhealth\.com$/.test(location.hostname)) {
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MGHMQKCR');
+    }
+  </script>
   <title>Heirloom - Concierge Care</title>
   <meta name="description" content="Nurse-led concierge home care. A dedicated registered nurse leads your loved one's care at home, with vetted caregivers and full care coordination. Get started online." />
   <link rel="canonical" href="https://heirloomhealth.com/" />
@@ -82,7 +88,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#hiw">Services</a></li>
     </ul>
-    <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown">Get Started</a>
+    <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown" data-cta="nav">Get Started</a>
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
       <span></span>
       <span></span>
@@ -106,7 +112,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#hiw">Services</a></li>
     </ul>
-    <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown nav-overlay__cta">Get Started</a>
+    <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown nav-overlay__cta" data-cta="nav_menu">Get Started</a>
   </div>
 
   <!-- HERO -->
@@ -118,7 +124,7 @@
         <h1 class="hero__heading">Concierge care at home, <em>led by a nurse</em></h1>
         <p class="hero__sub">A nurse-led practice, built around your loved one. Personalized care and clinical oversight to help them age safely at home and maintain their independence.</p>
         <div class="hero__ctas">
-          <a href="https://app.heirloomhealth.com/start/you" class="hero-btn--waitlist">Find care</a>
+          <a href="https://app.heirloomhealth.com/start/you" class="hero-btn--waitlist" data-cta="hero">Find care</a>
           <a href="#waitlist" class="hero-btn--nurse" data-pick-role="nurse">Are you a nurse? <img src="assets/icon-arrow-white.svg" alt="" /></a>
         </div>
       </div>
