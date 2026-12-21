@@ -95,8 +95,7 @@
     const waitlistSuccess = waitlist.querySelector('.waitlist__success');
     const waitlistError   = waitlist.querySelector('.waitlist__error');
     const WAITLIST_CTA = {
-      family:    'Join the family waitlist',
-      nurse:     'Apply to join the waitlist',
+      nurse:     'Apply to become a founding nurse',
       caregiver: 'Join the caregiver waitlist',
     };
 
