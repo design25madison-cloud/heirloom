@@ -112,13 +112,13 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero__inner">
-      <img src="assets/hero-bg.png" alt="" class="hero__photo" />
+      <img src="assets/hero-nurse.webp" alt="" class="hero__photo" />
       <div class="hero__overlay"></div>
       <div class="hero__content">
         <h1 class="hero__heading">Concierge care at home, <em>led by a nurse</em></h1>
         <p class="hero__sub">A nurse-led practice, built around your loved one. Personalized care and clinical oversight to help them age safely at home and maintain their independence.</p>
         <div class="hero__ctas">
-          <a href="#waitlist" class="hero-btn--waitlist">Join the waitlist</a>
+          <a href="#waitlist" class="hero-btn--waitlist">Find care</a>
           <a href="#waitlist" class="hero-btn--nurse" data-pick-role="nurse">Are you a nurse? <img src="assets/icon-arrow-white.svg" alt="" /></a>
         </div>
       </div>
@@ -253,7 +253,6 @@
             <li class="fit__feature fit__feature--inset"><img src="assets/icon-volunteer-activism.svg" alt="" />Daily living support</li>
           </ul>
           <p class="fit__who"><strong>Who it's for:</strong> Aging adults who want to stay home; families managing care from near or far; and transitions after a hospital stay or a decline in health.</p>
-          <a href="#waitlist-form" class="btn btn--brown fit__cta" data-pick-role="family">Join the Family waitlist</a>
         </div>
       </div>
 
@@ -303,7 +302,7 @@
             <li class="fit__feature"><img src="assets/icon-assured-workload.svg" alt="" />Compliance, credentialing</li>
           </ul>
           <p class="fit__who"><strong>Who we're looking for:</strong> Experienced RNs who want ownership and leadership — entrepreneurial, patient-first, ready to run something of their own.</p>
-          <a href="#waitlist-form" class="btn btn--brown fit__cta" data-pick-role="nurse">Join the Nurse waitlist</a>
+          <a href="#waitlist-form" class="btn btn--brown fit__cta" data-pick-role="nurse">Apply to be a founding nurse</a>
         </div>
       </div>
 
@@ -471,8 +470,7 @@
       <fieldset class="waitlist__roles">
         <legend class="visually-hidden">I am</legend>
         <span class="waitlist__roles-pill" aria-hidden="true"></span>
-        <label class="waitlist__role"><input type="radio" name="role" value="family" checked /><span>I'm a family</span></label>
-        <label class="waitlist__role"><input type="radio" name="role" value="nurse" /><span>I'm a nurse</span></label>
+        <label class="waitlist__role"><input type="radio" name="role" value="nurse" checked /><span>I'm a nurse</span></label>
         <label class="waitlist__role"><input type="radio" name="role" value="caregiver" /><span>I'm a caregiver</span></label>
       </fieldset>
 
@@ -491,7 +489,7 @@
           <label class="waitlist__label" for="wl-phone">Phone <small>(optional)</small></label>
           <input class="waitlist__input" id="wl-phone" name="phone" type="tel" autocomplete="tel" />
         </div>
-        <div class="waitlist__field" data-roles="family caregiver">
+        <div class="waitlist__field" data-roles="caregiver">
           <label class="waitlist__label" for="wl-location">ZIP / location</label>
           <input class="waitlist__input" id="wl-location" name="location" type="text" autocomplete="postal-code" required />
         </div>
@@ -522,28 +520,6 @@
           </select>
         </div>
 
-        <div class="waitlist__field" data-roles="family">
-          <label class="waitlist__label" for="wl-relationship">Relationship to care recipient <small>(optional)</small></label>
-          <select class="waitlist__input" id="wl-relationship" name="relationship">
-            <option value="">Select…</option>
-            <option>Spouse or partner</option>
-            <option>Adult child</option>
-            <option>Other family member</option>
-            <option>Friend or neighbor</option>
-            <option>Myself</option>
-          </select>
-        </div>
-        <div class="waitlist__field" data-roles="family">
-          <label class="waitlist__label" for="wl-timing">When is care needed? <small>(optional)</small></label>
-          <select class="waitlist__input" id="wl-timing" name="timing">
-            <option value="">Select…</option>
-            <option>As soon as possible</option>
-            <option>Within the next month</option>
-            <option>In 1–3 months</option>
-            <option>Just exploring</option>
-          </select>
-        </div>
-
         <div class="waitlist__field" data-roles="caregiver">
           <label class="waitlist__label" for="wl-experience">Caregiving experience <small>(optional)</small></label>
           <select class="waitlist__input" id="wl-experience" name="experience">
@@ -559,11 +535,6 @@
           <label class="waitlist__label" for="wl-certs">Certifications <small>(optional)</small></label>
           <input class="waitlist__input" id="wl-certs" name="certifications" type="text" placeholder="e.g. CNA, HHA" />
         </div>
-
-        <div class="waitlist__field waitlist__field--full" data-roles="family">
-          <label class="waitlist__label" for="wl-needs">Care needed <small>(optional)</small></label>
-          <textarea class="waitlist__input" id="wl-needs" name="needs" placeholder="A few words about your loved one's needs"></textarea>
-        </div>
       </div>
 
       <div class="waitlist__hp" aria-hidden="true">
@@ -572,9 +543,8 @@
       </div>
 
       <div class="waitlist__submit">
-        <button type="submit" class="btn btn--brown btn--full"><span data-role-cta>Join the family waitlist</span></button>
+        <button type="submit" class="btn btn--brown btn--full"><span data-role-cta>Apply to become a founding nurse</span></button>
         <p class="waitlist__error" role="alert" hidden>We couldn't save your details. Please try again.</p>
-        <p class="waitlist__note">We'll only use your details to follow up about Heirloom.</p>
       </div>
 
       <div class="waitlist__success" role="status" hidden>

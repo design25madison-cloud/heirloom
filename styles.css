@@ -164,7 +164,10 @@
     .hero__overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(30,12,6,0) 35%, rgba(30,12,6,0.62) 100%);
+      /* the left-hand shade keeps the white text readable over the bright window */
+      background:
+        linear-gradient(to right, rgba(30,12,6,0.55) 0%, rgba(30,12,6,0.4) 35%, rgba(30,12,6,0) 62%),
+        linear-gradient(to bottom, rgba(30,12,6,0) 35%, rgba(30,12,6,0.62) 100%);
     }
     .hero__content {
       position: absolute;
@@ -186,6 +189,8 @@
     /* The accent phrase always sits whole on its own last line. */
     .hero__heading em {
       display: block;
+      margin-top: 0.15em; /* Newsreader sits higher in its line; this evens out the three lines */
+      font-size: 0.92em;
       font-style: italic;
       font-weight: 500;
       white-space: nowrap;
@@ -495,7 +500,7 @@
     }
     .fit__tab:hover { color: var(--hl-text); }
     .fit__tab[aria-selected="true"] {
-      background: var(--accent);
+      background: var(--accent-2);
       color: var(--hl-on-accent);
     }
     .fit__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -505,7 +510,7 @@
       top: 0;
       left: 0;
       border-radius: 999px;
-      background: var(--accent);
+      background: var(--accent-2);
       pointer-events: none;
     }
     .fit__tabs.has-indicator .fit__tab { position: relative; z-index: 1; }
@@ -640,6 +645,7 @@
     }
     .fit__who strong { font-weight: 600; color: var(--hl-text); }
     .fit__cta {
+      background: var(--accent-2);
       width: 100%;
       font-size: 15px;
       letter-spacing: normal;
@@ -1027,7 +1033,7 @@
     .waitlist__roles {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       padding: 5px;
       border: none;
@@ -1039,14 +1045,13 @@
       top: 5px;
       bottom: 5px;
       left: 5px;
-      width: calc((100% - 22px) / 3);
+      width: calc((100% - 16px) / 2);
       border-radius: 999px;
       background: var(--hl-card);
       box-shadow: 0 1px 1.5px rgba(48, 20, 8, 0.12);
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .waitlist__roles:has(input[value="nurse"]:checked)     .waitlist__roles-pill { transform: translateX(calc(100% + 6px)); }
-    .waitlist__roles:has(input[value="caregiver"]:checked) .waitlist__roles-pill { transform: translateX(calc(200% + 12px)); }
+    .waitlist__roles:has(input[value="caregiver"]:checked) .waitlist__roles-pill { transform: translateX(calc(100% + 6px)); }
     .waitlist__role { position: relative; }
     .waitlist__role input { position: absolute; opacity: 0; pointer-events: none; }
     .waitlist__role span {
@@ -1070,11 +1075,9 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-top: 26px;
-      min-height: 382px;
       align-content: start;
     }
     .waitlist__field { display: flex; flex-direction: column; gap: 6px; }
-    .waitlist__field--full { grid-column: 1 / -1; }
     .waitlist__field[hidden] { display: none; }
     .waitlist__label {
       font-size: 13px;
@@ -1108,12 +1111,6 @@
       background: var(--hl-canvas) url("assets/icon-chevron-down.svg") no-repeat right 15px center / 10px 6px;
       cursor: pointer;
     }
-    textarea.waitlist__input {
-      min-height: 88px;
-      padding: 12px 14px;
-      resize: vertical;
-      line-height: 1.4;
-    }
     .waitlist__submit {
       display: flex;
       flex-direction: column;
@@ -1122,6 +1119,7 @@
       margin-top: 26px;
     }
     .waitlist__submit .btn {
+      background: var(--accent-2);
       font-family: var(--font-sans);
       font-size: 15px;
       letter-spacing: normal;
@@ -1190,8 +1188,10 @@
     }
     @media (max-width: 560px) {
       .waitlist__card { padding: 20px; }
-      .waitlist__fields { grid-template-columns: 1fr; min-height: 607px; }
+      .waitlist__fields { grid-template-columns: 1fr; }
       .waitlist__role span { font-size: 13px; }
+      /* long labels: fit one line on most phones, wrap neatly on the smallest */
+      .waitlist__submit .btn { height: auto; min-height: 44px; padding: 10px 8px; font-size: 14px; white-space: normal; text-wrap: balance; }
     }
     @media (prefers-reduced-motion: reduce) {
       .waitlist__roles-pill { transition: none; }
@@ -1494,6 +1494,8 @@
 
       .hero { padding: calc(60px + 8px) 8px 8px; }
       .hero__inner { height: auto; min-height: 480px; border-radius: 16px; }
+      .hero__photo { object-position: 70% center; } /* keep both faces in the crop */
+      .hero__overlay { background: linear-gradient(to bottom, rgba(30,12,6,0.42) 0%, rgba(30,12,6,0.68) 100%); }
       .hero__content { position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; max-width: 100%; padding: 32px 28px 36px; text-align: center; }
       .hero__heading { font-size: 42px; letter-spacing: -0.63px; line-height: 1.05; margin-top: 10px; }
       .hero__sub { font-size: 15px; margin-top: 14px; margin-left: auto; margin-right: auto; }
