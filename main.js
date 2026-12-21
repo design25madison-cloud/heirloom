@@ -1,3 +1,47 @@
+    // ── Campaign tracking passthrough ─────────────────────
+    // Carries UTM parameters and ad click IDs from the visitor's arrival to
+    // the app's sign-up links, so the app can tell which campaign a family
+    // came from. Kept in sessionStorage (no cookie) for this visit only.
+    // Runs first so a failure further down can't skip it; with JS off the
+    // links still work, just without the extra parameters.
+    (() => {
+      const CAMPAIGN_PARAMS = [
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+        'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid',
+      ];
+      const STORE_KEY = 'heirloom-campaign';
+      const MAX_LENGTH = 200;
+      const APP_LINKS = 'a[href^="https://app.heirloomhealth.com/"]';
+
+      const query = new URLSearchParams(location.search);
+      const arrived = CAMPAIGN_PARAMS.some(name => query.has(name));
+      const fromAddress = { landing_page: location.pathname };
+      CAMPAIGN_PARAMS.forEach(name => {
+        const value = query.get(name);
+        if (value) fromAddress[name] = value;
+      });
+
+      let saved = arrived ? fromAddress : {};
+      try {
+        // A new arrival with campaign parameters replaces the saved set.
+        if (arrived) sessionStorage.setItem(STORE_KEY, JSON.stringify(fromAddress));
+        else saved = JSON.parse(sessionStorage.getItem(STORE_KEY)) || {};
+      } catch {
+        // Storage blocked or unreadable: fall back to this page's address.
+      }
+
+      const allowed = [...CAMPAIGN_PARAMS, 'landing_page'];
+      const pass = allowed.filter(name =>
+        typeof saved[name] === 'string' && saved[name] && saved[name].length <= MAX_LENGTH);
+      if (!pass.length) return;   // nothing saved: leave the links exactly as they are
+
+      document.querySelectorAll(APP_LINKS).forEach(link => {
+        const url = new URL(link.href);
+        pass.forEach(name => url.searchParams.set(name, saved[name]));
+        link.href = url.toString();
+      });
+    })();
+
     // ── Scroll reveal ─────────────────────────────────────
     const revealEls    = document.querySelectorAll('.reveal');
     const staggerEls   = document.querySelectorAll('.stagger');
