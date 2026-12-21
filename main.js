@@ -42,6 +42,19 @@
       });
     })();
 
+    // ── Analytics events ──────────────────────────────────
+    // Pushed to Google Tag Manager's dataLayer. GTM itself loads only on the
+    // live site (see index.html), so elsewhere these pushes go nowhere.
+    // Never push form answers, names, emails or phone numbers.
+    window.dataLayer = window.dataLayer || [];
+    const track = (event, fields) => window.dataLayer.push({ event, ...fields });
+
+    document.querySelectorAll('a[href^="https://app.heirloomhealth.com/"]').forEach(link => {
+      link.addEventListener('click', () => {
+        track('app_click', { link_location: link.dataset.cta || 'other' });
+      });
+    });
+
     // ── Scroll reveal ─────────────────────────────────────
     const revealEls    = document.querySelectorAll('.reveal');
     const staggerEls   = document.querySelectorAll('.stagger');
@@ -196,6 +209,8 @@
         waitlistError.hidden = false;
         return;
       }
+      const role = new FormData(waitlist).get('role');
+      track('waitlist_submit', { role: ['nurse', 'caregiver'].includes(role) ? role : 'other' });
       waitlist.classList.add('is-sent');
       waitlistSuccess.hidden = false;
       if (waitlistAlt) waitlistAlt.hidden = true;
