@@ -293,7 +293,6 @@
       line-height: 1.08;
       letter-spacing: -1.02px;
     }
-    .about__heading em { font-style: italic; color: var(--accent-2); }
     .about__sub {
       font-size: 17px;
       color: #5c4c43;
