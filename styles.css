@@ -1583,3 +1583,86 @@
     }
     .care-start p { margin: 18px auto 26px; max-width: 480px; }
     .care-start .btn { background: var(--accent-2); }
+
+/* Homepage family questions */
+.family { padding: clamp(36px, 6vw, 84px) 0; }
+.family__panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "intro photo" "questions included";
+  gap: 24px 5%;
+  align-items: start;
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: 20px;
+  background: var(--hl-canvas);
+  color: var(--accent);
+}
+.family__intro { grid-area: intro; align-self: center; }
+.family__intro h2 {
+  font: 500 clamp(36px, 4.3vw, 52px)/1.09 var(--font-sans);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.family__intro em { color: var(--accent-2); }
+.family__panel p { font: 400 15px/1.55 var(--font-sans); color: var(--hl-text-2); }
+.family__intro p { font-size: 17px; margin-top: 15px; }
+.family__photo {
+  grid-area: photo;
+  width: 100%;
+  height: clamp(220px, 23vw, 280px);
+  object-fit: cover;
+  border-radius: 13px;
+  align-self: center;
+}
+.family__questions { grid-area: questions; }
+.family details { border-top: 1px solid #d9ccc1; }
+.family summary {
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+  list-style: none;
+  font: 500 18px/1.35 var(--font-sans);
+  letter-spacing: -0.35px;
+}
+.family summary::-webkit-details-marker { display: none; }
+.family summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.family summary::after {
+  content: "";
+  flex: 0 0 14px;
+  height: 14px;
+  color: var(--accent-2);
+  background: linear-gradient(currentcolor, currentcolor) center / 100% 2px no-repeat,
+              linear-gradient(currentcolor, currentcolor) center / 2px 100% no-repeat;
+}
+.family details[open] summary::after { background-size: 100% 2px, 0 0; }
+.family details p { margin-top: -8px; padding-bottom: 15px; }
+.family__included { grid-area: included; padding: 28px; border-radius: 18px; background: var(--hl-surface); }
+.family__included h3 { font: 500 21px/1.35 var(--font-sans); letter-spacing: -0.7px; }
+.family .fit__features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin: 18px 0; }
+.family .fit__feature { flex-direction: row; align-items: center; gap: 7px; font: 400 13px/1.35 var(--font-sans); }
+.family .fit__feature img { width: 21px; height: 21px; }
+.family .fit__who { padding: 0; border: 0; font-size: 13px; }
+.family .fit__cta { width: auto; padding: 13px 23px; margin-top: 17px; font-size: 14px; }
+
+@media (max-width: 800px) {
+  .family .fit__inner { max-width: 580px; padding: 0 12px; }
+  .family__panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "intro" "questions" "included";
+    gap: 20px;
+    padding: 20px 0 0;
+  }
+  .family__intro, .family__questions { padding: 0 22px; }
+  .family__photo { width: calc(100% - 40px); height: clamp(160px, 47vw, 250px); justify-self: center; }
+  .family__intro h2 { font-size: 34px; }
+  .family__intro p { font-size: 15px; }
+  .family summary { font-size: 16px; }
+  .family details p { font-size: 14px; }
+  .family__included { padding: 24px; border-radius: 0 0 20px 20px; }
+}
+@media (max-width: 365px) {
+  .family .fit__features { grid-template-columns: 1fr; }
+}

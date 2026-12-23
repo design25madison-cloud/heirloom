@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="assets/fonts/Poppins/web/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400..500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=family-accordion" />
 </head>
 <body>
 
@@ -193,54 +193,41 @@
   </section>
 
 
-  <section class="fit" id="fit">
+  <section class="fit family" id="fit" aria-labelledby="family-title">
     <div class="fit__inner">
-      <div class="fit__panel">
-        <div class="fit__content reveal reveal--left">
-          <h2 class="fit__heading">More time to be <em>family.</em></h2>
-          <p class="fit__lede">When your family calls, you might rather talk about how your garden is doing. With your permission, your nurse keeps them up to date on care so you can spend more time talking about the things you love.</p>
-          <ol class="fit__steps">
-            <li class="fit__step">
-              <span class="fit__step-num">1</span>
-              <div>
-                <p class="fit__step-title">New to home care?</p>
-                <p class="fit__step-desc">Tell us which part of the day has become harder.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">2</span>
-              <div>
-                <p class="fit__step-title">Who makes my plan?</p>
-                <p class="fit__step-desc">You and your nurse decide together what support fits your day.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">3</span>
-              <div>
-                <p class="fit__step-title">Who comes to the house?</p>
-                <p class="fit__step-desc">Caregivers help with dressing, meals and daily routines.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">4</span>
-              <div>
-                <p class="fit__step-title">What if my family lives far away?</p>
-                <p class="fit__step-desc">You choose who gets updates from your nurse.</p>
-              </div>
-            </li>
-          </ol>
+      <div class="family__panel">
+        <div class="family__intro">
+          <h2 id="family-title">More time to be <em>family.</em></h2>
+          <p>When your family calls, you might rather talk about how your garden is doing. With your permission, your nurse keeps them up to date on care so you can spend more time talking about the things you love.</p>
         </div>
-
-        <div class="fit__card reveal reveal--right">
-          <img src="assets/fit-families.png" alt="An older adult's hands held gently by a caregiver" class="fit__card-img" />
-          <p class="fit__card-label">What's included</p>
+        <img src="assets/fit-families.png" alt="An older adult's hands held gently by a caregiver" class="family__photo" />
+        <div class="family__questions">
+          <details open>
+            <summary>New to home care?</summary>
+            <p>Tell us which part of the day has become harder.</p>
+          </details>
+          <details>
+            <summary>Who makes my plan?</summary>
+            <p>You and your nurse decide together what support fits your day.</p>
+          </details>
+          <details>
+            <summary>Who comes to the house?</summary>
+            <p>Caregivers help with dressing, meals and daily routines.</p>
+          </details>
+          <details>
+            <summary>What if my family lives far away?</summary>
+            <p>You choose who gets updates from your nurse.</p>
+          </details>
+        </div>
+        <div class="family__included">
+          <h3>What's included</h3>
           <ul class="fit__features">
             <li class="fit__feature"><img src="assets/icon-home-health.svg" alt="" />A dedicated nurse</li>
             <li class="fit__feature"><img src="assets/icon-event-available.svg" alt="" />Help coordinating care</li>
-            <li class="fit__feature fit__feature--inset"><img src="assets/icon-stethoscope.svg" alt="" />Nurse check-ins</li>
-            <li class="fit__feature fit__feature--inset" style="padding-left: 0"><img src="assets/icon-phone-in-talk.svg" alt="" />Regular updates</li>
-            <li class="fit__feature fit__feature--inset" style="padding-left: 0"><img src="assets/icon-psychology-alt.svg" alt="" />Personalized planning</li>
-            <li class="fit__feature fit__feature--inset"><img src="assets/icon-volunteer-activism.svg" alt="" />Daily living support</li>
+            <li class="fit__feature"><img src="assets/icon-stethoscope.svg" alt="" />Nurse check-ins</li>
+            <li class="fit__feature"><img src="assets/icon-phone-in-talk.svg" alt="" />Regular updates</li>
+            <li class="fit__feature"><img src="assets/icon-psychology-alt.svg" alt="" />Personalized planning</li>
+            <li class="fit__feature"><img src="assets/icon-volunteer-activism.svg" alt="" />Daily living support</li>
           </ul>
           <p class="fit__who">You can ask for everyday help or support after a hospital stay. Ongoing care is paid for out of pocket.</p>
           <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown fit__cta" data-cta="families">Find care at home</a>
