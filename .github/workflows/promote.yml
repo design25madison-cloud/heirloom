@@ -1,7 +1,7 @@
 name: Promote (shared)
 
-# Fast-forwards one branch to another. Called by promote-staging.yml
-# (develop -> staging) and promote-main.yml (staging -> main).
+# Fast-forwards one branch to another. Called by promote-main.yml
+# (develop -> main).
 #
 # It refuses unless:
 #   - the commit being promoted has a green "CI Required" check (it waits
@@ -11,7 +11,7 @@ name: Promote (shared)
 # It moves the branch with the workflow's own GITHUB_TOKEN. Fast-forwarding
 # to a commit that changes .github/workflows/ has worked, but if GitHub
 # refuses one for touching workflow files, the push step says so; promote
-# by hand: `git push origin develop:staging` / `git push origin staging:main`.
+# by hand: `git push origin develop:main`.
 
 on:
   workflow_call:
