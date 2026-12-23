@@ -1,14 +1,14 @@
 name: CI
 
 # Runs on every push to develop and on every pull request into
-# develop, staging or main. The promote workflows only move a commit
-# whose "CI Required" check passed.
+# develop or main. The promote workflow only moves a commit whose
+# "CI Required" check passed.
 
 on:
   push:
     branches: [develop]
   pull_request:
-    branches: [develop, staging, main]
+    branches: [develop, main]
   workflow_dispatch:
 
 concurrency:
