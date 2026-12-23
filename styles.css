@@ -303,7 +303,7 @@
     }
     #about .about__content { gap: 0; }
     #about .about__sub + .about__sub { margin-top: 14px; }
-    .about__sub span, .hiw__step-desc span, .family__questions p span { white-space: nowrap; }
+    .about__sub span, .hiw__step-desc span, .family__questions p span, .nowrap { white-space: nowrap; }
 
     /* ── HOW IT WORKS ──────────────────────────────────── */
     .hiw {
