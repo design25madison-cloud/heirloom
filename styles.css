@@ -246,9 +246,9 @@
     .about {
       position: relative;
       background: var(--bg);
-      padding: 150px 64px 140px;
+      padding: 56px 64px 90px;
       overflow: hidden;
-      min-height: 560px;
+      min-height: 460px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -293,14 +293,17 @@
       letter-spacing: -1.02px;
     }
     .about__sub {
-      font-size: 17px;
+      font-size: 19px;
       color: #5c4c43;
-      line-height: 1.6;
-      margin-top: 22px;
-      max-width: 448px;
+      line-height: 1.48;
+      margin-top: 18px;
+      max-width: 500px;
       margin-left: auto;
       margin-right: auto;
     }
+    #about .about__content { gap: 0; }
+    #about .about__sub + .about__sub { margin-top: 14px; }
+    .about__sub span, .hiw__step-desc span, .family__questions p span { white-space: nowrap; }
 
     /* ── HOW IT WORKS ──────────────────────────────────── */
     .hiw {
@@ -336,7 +339,7 @@
       letter-spacing: -0.78px;
       line-height: 1.08;
       max-width: 100%;
-      text-wrap: pretty;
+      text-wrap: balance;
     }
     .hiw__sub {
       font-size: 16px;
@@ -743,7 +746,6 @@
       gap: 24px;
     }
     .testimonials__header.reveal { width: 100%; gap: 12px; }
-    .testimonials__overline { font-size: 13px; font-weight: 500; letter-spacing: 1.04px; color: #efd2c8; }
     .testimonials__heading { font-size: clamp(32px, 3.3vw, 46px); text-wrap: pretty; color: var(--hl-on-accent); }
     .testimonials__proof-wrap {
       position: relative;
@@ -1176,9 +1178,9 @@
     nav .nav__logo img,
     nav .nav__links a,
     nav .btn--brown { transition: filter 0.3s ease, color 0.3s ease, background 0.3s ease, opacity 0.18s; }
-    /* Header "Get Started" (and its copy in the phone menu): connection red */
+    /* Header "Find Care" (and its copy in the phone menu): connection red, same type as the header links */
     nav .btn--brown,
-    .nav-overlay .btn--brown { background: var(--accent-2); }
+    .nav-overlay .btn--brown { background: var(--accent-2); font-size: 15px; font-weight: 400; letter-spacing: -0.6px; }
 
     /* ── MOBILE NAV ─────────────────────────────────────── */
     .nav__burger {
@@ -1276,7 +1278,7 @@
       .hero__content { width: 100%; max-width: 100%; padding: 40px; top: 56px; }
       .hero__heading { font-size: 64px; letter-spacing: -0.96px; }
 
-      .about { padding: 100px 40px 80px; }
+      .about { padding: 44px 40px 64px; min-height: 420px; }
       .about__heading { font-size: 48px; letter-spacing: -2.5px; }
       .about__sub { font-size: 22px; }
 
@@ -1296,9 +1298,10 @@
       .about__photo--5 { left: 76.5%; }
       .about__content { max-width: min(609px, 45.5vw); }
       .about__heading { font-size: min(68px, 5.3vw); letter-spacing: -0.015em; }
-      .about__sub { font-size: 17px; max-width: min(448px, 42vw); }
+      .about__sub { font-size: 19px; max-width: min(500px, 42vw); }
     }
     @media (max-width: 700px) {
+      .hero__heading { font-size: 50px; } /* keeps "led by a registered nurse" inside the photo */
       /* Without the scattered photos, this section only needs room for its text. */
       .about { min-height: 0; padding: 44px 32px; }
       .about__content.reveal {
@@ -1322,7 +1325,7 @@
       .hero__photo { object-position: 70% center; } /* keep both faces in the crop */
       .hero__overlay { background: linear-gradient(to bottom, rgba(30,12,6,0.42) 0%, rgba(30,12,6,0.68) 100%); }
       .hero__content { position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; max-width: 100%; padding: 32px 28px 36px; text-align: center; }
-      .hero__heading { font-size: 42px; letter-spacing: -0.63px; line-height: 1.05; margin-top: 10px; }
+      .hero__heading { font-size: min(42px, 9.4vw); letter-spacing: -0.63px; line-height: 1.05; margin-top: 10px; }
       .hero__sub { font-size: 15px; margin-top: 14px; margin-left: auto; margin-right: auto; }
       .hero__ctas { flex-direction: column; align-items: center; gap: 12px; margin-top: 20px; }
 
@@ -1347,7 +1350,7 @@
       .hero { padding: calc(60px + 6px) 6px 6px; }
       .hero__inner { border-radius: 12px; }
       .hero__content { padding: 24px 20px 28px; }
-      .hero__heading { font-size: 34px; }
+      .hero__heading { font-size: min(34px, 9.4vw); }
       .hero__sub { font-size: 14px; }
 
       .about { padding: 28px 20px 36px; }
@@ -1477,14 +1480,14 @@
 @media (max-width: 700px) {
   body nav, body nav.scrolled { background: rgb(255 255 255 / 94%); }
   #about, #hiw { scroll-margin-top: 64px; }
-  #about { background: var(--hl-card); padding: 34px 23px 32px; }
+  #about { background: var(--hl-card); padding: 26px 23px 24px; }
   #about .about__photos {
     position: static;
     display: flex;
     align-items: center;
     justify-content: center;
     width: min(100%, 400px);
-    margin-bottom: 25px;
+    margin-bottom: 10px;
   }
   #about .about__photo {
     position: static;
@@ -1510,8 +1513,8 @@
     font-size-adjust: none;
     letter-spacing: -0.045em;
   }
-  .about__heading span { color: var(--accent-2); }
-  #about .about__sub { margin-top: 15px; font-size: 15px; line-height: 1.55; }
+  #about .about__sub { margin-top: 7px; font-size: 17px; line-height: 1.45; }
+  #about .about__sub + .about__sub { margin-top: 10px; }
 
   /* Mobile care steps, revealed once by the existing scroll observer. */
   .hiw { padding: 29px 22px 14px; }
