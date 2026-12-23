@@ -1301,7 +1301,7 @@
       .about__sub { font-size: 19px; max-width: min(500px, 42vw); }
     }
     @media (max-width: 700px) {
-      .hero__heading { font-size: 50px; } /* keeps "led by a registered nurse" inside the photo */
+      .hero__heading { font-size: 50px; } /* keeps the heading inside the photo */
       /* Without the scattered photos, this section only needs room for its text. */
       .about { min-height: 0; padding: 44px 32px; }
       .about__content.reveal {
