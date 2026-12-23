@@ -1485,7 +1485,6 @@
         gap: 0;
       }
       .about__sub { margin-top: 14px; }
-      .about__photos { display: none; }
       .about__content { max-width: 609px; }
       .about__heading { font-size: 48px; }
       .about__sub { font-size: 18px; max-width: 448px; }
@@ -1506,16 +1505,11 @@
       .hero__ctas { flex-direction: column; align-items: center; gap: 12px; margin-top: 20px; }
 
       .about { padding: 32px 24px 40px; }
-      .about__photos { display: none; }
       .about__content { max-width: 100%; }
       .about__heading { font-size: 36px; letter-spacing: -1.8px; }
       .about__sub { font-size: 18px; }
 
-      .hiw { padding: 64px 24px; }
-      .hiw__heading { font-size: 34px; }
-      .hiw__steps { flex-direction: column; align-items: center; gap: 40px; margin-top: 40px; }
-      .hiw__connector { display: none; }
-      .hiw__step { padding: 0 8px; max-width: 280px; }
+
 
       .why { padding: 64px 24px; }
       .why__title { font-size: 34px; }
@@ -1547,9 +1541,7 @@
       .about__heading { font-size: 30px; letter-spacing: -1.5px; }
       .about__sub { font-size: 16px; }
 
-      .hiw { padding: 48px 20px; }
-      .hiw__heading { font-size: 28px; }
-      .hiw__step-title { font-size: 20px; }
+
 
       .why { padding: 48px 20px; }
       .why__title { font-size: 28px; }
@@ -1615,8 +1607,8 @@
   align-self: center;
 }
 .family__questions { grid-area: questions; }
-.family details { border-top: 1px solid #d9ccc1; }
-.family summary {
+:is(.family, .staff-questions) details { border-top: 1px solid #d9ccc1; }
+:is(.family, .staff-questions) summary {
   padding: 15px 0;
   display: flex;
   align-items: center;
@@ -1627,9 +1619,9 @@
   font: 500 18px/1.35 var(--font-sans);
   letter-spacing: -0.35px;
 }
-.family summary::-webkit-details-marker { display: none; }
-.family summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
-.family summary::after {
+:is(.family, .staff-questions) summary::-webkit-details-marker { display: none; }
+:is(.family, .staff-questions) summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+:is(.family, .staff-questions) summary::after {
   content: "";
   flex: 0 0 14px;
   height: 14px;
@@ -1637,8 +1629,8 @@
   background: linear-gradient(currentcolor, currentcolor) center / 100% 2px no-repeat,
               linear-gradient(currentcolor, currentcolor) center / 2px 100% no-repeat;
 }
-.family details[open] summary::after { background-size: 100% 2px, 0 0; }
-.family details p { margin-top: -8px; padding-bottom: 15px; }
+:is(.family, .staff-questions) details[open] summary::after { background-size: 100% 2px, 0 0; }
+:is(.family, .staff-questions) details p { margin-top: -8px; padding-bottom: 15px; }
 .family__included { grid-area: included; padding: 28px; border-radius: 18px; background: var(--hl-surface); }
 .family__included h3 { font: 500 21px/1.35 var(--font-sans); letter-spacing: -0.7px; }
 .family .fit__features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin: 18px 0; }
@@ -1659,10 +1651,94 @@
   .family__photo { width: calc(100% - 40px); height: clamp(160px, 47vw, 250px); justify-self: center; }
   .family__intro h2 { font-size: 34px; }
   .family__intro p { font-size: 15px; }
-  .family summary { font-size: 16px; }
-  .family details p { font-size: 14px; }
+  :is(.family, .staff-questions) summary { font-size: 16px; }
+  :is(.family, .staff-questions) details p { font-size: 14px; }
   .family__included { padding: 24px; border-radius: 0 0 20px 20px; }
 }
 @media (max-width: 365px) {
   .family .fit__features { grid-template-columns: 1fr; }
+}
+
+.staff-questions { margin-top: 24px; color: var(--accent); }
+.staff-questions details p { font: 400 15px/1.55 var(--font-sans); color: var(--hl-text-2); }
+.staff-questions details:last-child { border-bottom: 1px solid var(--hl-border); }
+
+/* The mobile album reuses three of the desktop photos. */
+@media (max-width: 700px) {
+  body nav, body nav.scrolled { background: rgb(255 255 255 / 94%); }
+  #about, #hiw { scroll-margin-top: 64px; }
+  #about { background: var(--hl-card); padding: 34px 23px 32px; }
+  #about .about__photos {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 400px);
+    margin-bottom: 25px;
+  }
+  #about .about__photo {
+    position: static;
+    width: 33%;
+    height: min(34vw, 154px);
+    border-radius: 13px;
+    box-shadow: 0 5px 12px rgb(48 20 8 / 8%);
+    transform: rotate(-8deg);
+  }
+  #about :is(.about__photo--1, .about__photo--2, .about__photo--4) { display: none; }
+  #about .about__photo--5 { order: -1; }
+  #about .about__photo--3 {
+    width: 43%;
+    height: min(44vw, 200px);
+    margin: 0 -6%;
+    border: 4px solid var(--hl-card);
+    transform: none;
+    z-index: 1;
+  }
+  #about .about__photo--6 { transform: rotate(8deg); }
+  #about .about__heading {
+    font: 500 clamp(29px, 8.6vw, 36px)/1.09 var(--font-sans);
+    font-size-adjust: none;
+    letter-spacing: -0.045em;
+  }
+  .about__heading span { color: var(--accent-2); }
+  #about .about__sub { margin-top: 15px; font-size: 15px; line-height: 1.55; }
+
+  /* Keep the original icons and connect them vertically on phones. */
+  .hiw { padding: 28px 22px 30px; }
+  .hiw__inner { max-width: 460px; }
+  .hiw__inner > .reveal { display: block; }
+  .hiw__inner > .reveal, .hiw__steps.stagger > .hiw__step { opacity: 1; transform: none; }
+  .hiw__sub-heading { font-size: 12px; letter-spacing: 0.12em; text-align: left; color: #e6bfaf; }
+  .hiw__heading {
+    margin: 12px 0 14px;
+    font: 500 clamp(26px, 7.6vw, 32px)/1.09 var(--font-sans);
+    letter-spacing: -0.045em;
+    text-align: left;
+    text-wrap: balance;
+  }
+  .hiw__sub { font-size: 15px; line-height: 1.55; color: #f1e6d9; text-align: left; }
+  .hiw__steps { flex-direction: column; margin: 0; }
+  .hiw__connector, .hiw__num { display: none; }
+  .hiw__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    padding: 0;
+    text-align: left;
+  }
+  .hiw__step:not(:last-child) { padding-bottom: 23px; }
+  .hiw__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 21px;
+    border-left: 1px solid #ba9084;
+  }
+  .hiw__icon { width: 44px; height: 44px; background: #69433b; }
+  .hiw__icon img { width: 24px; height: 24px; }
+  .hiw__step-title { padding-top: 5px; font-size: 18px; line-height: 1.24; letter-spacing: -0.035em; text-wrap: balance; }
+  .hiw__step-desc { max-width: none; font-size: 14px; line-height: 1.55; color: #f1e6d9; }
 }
