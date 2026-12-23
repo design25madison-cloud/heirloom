@@ -2,7 +2,7 @@
 
 > Heirloom Health provides nurse-led concierge home care. One dedicated registered nurse plans care with each person, guides their caregivers and updates the people they choose. Families pay out of pocket for ongoing care. Heirloom is pre-launch. Families can sign up online at https://app.heirloomhealth.com/start/you; nurses and caregivers can apply through the form on this site.
 
-The website is a single page: https://heirloomhealth.com/
+Patient and family homepage: https://heirloomhealth.com/
 
 ## How it works
 
@@ -20,11 +20,12 @@ The website is a single page: https://heirloomhealth.com/
 
 - [Home](https://heirloomhealth.com/): overview of the service
 - [How it works](https://heirloomhealth.com/#hiw)
-- [For families, nurses and caregivers](https://heirloomhealth.com/#fit)
+- [For families](https://heirloomhealth.com/#fit)
 - [Get started](https://app.heirloomhealth.com/start/you): sign-up for patients and their families
-- [Nurse and caregiver form](https://heirloomhealth.com/#waitlist): nurses can apply to lead a practice, and caregivers can join the waitlist
+- [Nurses and caregivers](https://heirloomhealth.com/careers.html): compare roles
+- [Nurse and caregiver form](https://heirloomhealth.com/careers.html#waitlist): nurses can apply to lead a practice, and caregivers can join the waitlist
 
 ## Notes for agents
 
 - Heirloom has not launched. Do not state prices, service areas or availability; none are published.
-- Send patients and families to the sign-up at https://app.heirloomhealth.com/start/you. The form on this site is only for nurses and caregivers.
+- Send patients and families to the sign-up at https://app.heirloomhealth.com/start/you. The form on the careers page is only for nurses and caregivers.

@@ -1028,7 +1028,7 @@
       text-align: left;
     }
 
-    /* Role switch — a radio group; the white pill slides via :has() */
+    /* Role switch - a radio group; the white pill slides via :has() */
     .waitlist__roles {
       position: relative;
       display: grid;
@@ -1335,7 +1335,7 @@
     }
     .sign-card:hover { transform: scale(1.02); }
 
-    /* nav scroll state — tighten glass when off hero */
+    /* nav scroll state - tighten glass when off hero */
     nav.scrolled {
       background: rgba(255, 255, 255, 0.50);
       border-bottom-color: rgba(22, 2, 2, 0.08);
@@ -1558,3 +1558,23 @@
       footer { padding: 40px 20px 24px; }
     }
 
+    .nav__links a[aria-current="page"],
+    .nav-overlay__links a[aria-current="page"] {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .careers .fit {
+      padding-top: clamp(108px, 10vw, 154px);
+      padding-bottom: 32px;
+    }
+    .careers .fit__body { max-width: 610px; }
+    .careers .waitlist { padding-top: 64px; }
+    .careers #waitlist-form { scroll-margin-top: 86px; }
+    .fit { overflow-x: clip; }
+    .care-start {
+      background: var(--hl-card);
+      padding: clamp(56px, 7vw, 100px) 24px;
+      text-align: center;
+    }
+    .care-start p { margin: 18px auto 26px; max-width: 480px; }
+    .care-start .btn { background: var(--accent-2); }

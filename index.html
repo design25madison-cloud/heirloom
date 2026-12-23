@@ -73,7 +73,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="assets/fonts/Poppins/web/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400..500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -84,9 +84,9 @@
       <img src="assets/heirloom-logo-lockup.svg" alt="Heirloom" />
     </a>
     <ul class="nav__links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#hiw">Services</a></li>
+      <li><a href="./" aria-current="page">For patients</a></li>
+      <li><a href="#hiw">How it works</a></li>
+      <li><a href="careers.html">Nurses &amp; caregivers</a></li>
     </ul>
     <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown" data-cta="nav">Find care</a>
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
@@ -108,13 +108,14 @@
       </button>
     </div>
     <ul class="nav-overlay__links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#hiw">Services</a></li>
+      <li><a href="./" aria-current="page">For patients</a></li>
+      <li><a href="#hiw">How it works</a></li>
+      <li><a href="careers.html">Nurses &amp; caregivers</a></li>
     </ul>
     <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown nav-overlay__cta" data-cta="nav_menu">Find care</a>
   </div>
 
+  <main>
   <!-- HERO -->
   <section class="hero">
     <div class="hero__inner">
@@ -125,7 +126,6 @@
         <p class="hero__sub">One dedicated registered nurse gets to know you, guides your caregivers and stays involved as your needs change. Together, you decide where a little help would make the biggest difference.</p>
         <div class="hero__ctas">
           <a href="https://app.heirloomhealth.com/start/you" class="hero-btn--waitlist" data-cta="hero">Find care at home</a>
-          <a href="#waitlist" class="hero-btn--nurse" data-pick-role="nurse">Are you a nurse? <img src="assets/icon-arrow-white.svg" alt="" /></a>
         </div>
       </div>
     </div>
@@ -143,8 +143,8 @@
       <div class="about__photo about__photo--6"><img src="assets/about-scatter-6.png" alt="" /></div>
     </div>
     <div class="about__content reveal">
-      <h2 class="about__heading">One nurse who knows your family.</h2>
-      <p class="about__sub">When several people help at home, it can be hard to know who to call. At Heirloom, you start with one nurse who knows your family.</p>
+      <h2 class="about__heading">One nurse who knows you.</h2>
+      <p class="about__sub">Your nurse takes the time to learn your routines, what you enjoy and where you could use a hand. When something changes, you know who to call.</p>
     </div>
   </section>
 
@@ -193,28 +193,12 @@
   </section>
 
 
-  <!-- SEE WHAT FITS YOU -->
   <section class="fit" id="fit">
     <div class="fit__inner">
-      <div class="fit__header reveal">
-        <h2 class="fit__title">What brings <em>you</em> here?</h2>
-        <p class="fit__body">Families have someone to turn to. Nurses lead their own practices. Caregivers work with a nurse who knows the people they care for.</p>
-      </div>
-
-      <div class="fit__tabs-wrap reveal">
-        <div class="fit__tabs" role="tablist" aria-label="Choose your path">
-          <span class="fit__tabs-indicator" aria-hidden="true"></span>
-          <button class="fit__tab" role="tab" id="fit-tab-families" aria-selected="true" aria-controls="fit-panel-families">For families</button>
-          <button class="fit__tab" role="tab" id="fit-tab-nurses" aria-selected="false" aria-controls="fit-panel-nurses" tabindex="-1">For nurses</button>
-          <button class="fit__tab" role="tab" id="fit-tab-caregivers" aria-selected="false" aria-controls="fit-panel-caregivers" tabindex="-1">For caregivers</button>
-        </div>
-      </div>
-
-      <div class="fit__panels">
-      <div class="fit__panel" role="tabpanel" id="fit-panel-families" aria-labelledby="fit-tab-families">
+      <div class="fit__panel">
         <div class="fit__content reveal reveal--left">
-          <h3 class="fit__heading">More time to be <em>family.</em></h3>
-          <p class="fit__lede">When you call Dad, you want to hear how his garden is doing. With his permission, his nurse keeps you up to date on care, so you don't have to piece the week together from separate calls.</p>
+          <h2 class="fit__heading">More time to be <em>family.</em></h2>
+          <p class="fit__lede">When your family calls, you might rather talk about how your garden is doing. With your permission, your nurse keeps them up to date on care so you can spend more time talking about the things you love.</p>
           <ol class="fit__steps">
             <li class="fit__step">
               <span class="fit__step-num">1</span>
@@ -226,8 +210,8 @@
             <li class="fit__step">
               <span class="fit__step-num">2</span>
               <div>
-                <p class="fit__step-title">Who makes the plan?</p>
-                <p class="fit__step-desc">Your nurse plans care with the person receiving it.</p>
+                <p class="fit__step-title">Who makes my plan?</p>
+                <p class="fit__step-desc">You and your nurse decide together what support fits your day.</p>
               </div>
             </li>
             <li class="fit__step">
@@ -240,8 +224,8 @@
             <li class="fit__step">
               <span class="fit__step-num">4</span>
               <div>
-                <p class="fit__step-title">What if I live far away?</p>
-                <p class="fit__step-desc">With permission, your nurse keeps you updated.</p>
+                <p class="fit__step-title">What if my family lives far away?</p>
+                <p class="fit__step-desc">You choose who gets updates from your nurse.</p>
               </div>
             </li>
           </ol>
@@ -258,111 +242,10 @@
             <li class="fit__feature fit__feature--inset" style="padding-left: 0"><img src="assets/icon-psychology-alt.svg" alt="" />Personalized planning</li>
             <li class="fit__feature fit__feature--inset"><img src="assets/icon-volunteer-activism.svg" alt="" />Daily living support</li>
           </ul>
-          <p class="fit__who"><strong>Who it's for:</strong> People looking for everyday help or support after a hospital stay, and families arranging care from near or far. Families pay out of pocket for ongoing care.</p>
+          <p class="fit__who">You can ask for everyday help or support after a hospital stay. Ongoing care is paid for out of pocket.</p>
           <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown fit__cta" data-cta="families">Find care at home</a>
         </div>
       </div>
-
-      <div class="fit__panel" role="tabpanel" id="fit-panel-nurses" aria-labelledby="fit-tab-nurses" hidden>
-        <div class="fit__content">
-          <h3 class="fit__heading">Lead your own <em>home care practice.</em></h3>
-          <p class="fit__lede">Build a caregiving team and guide care for families, with Heirloom's help behind the scenes. We help with recruiting, scheduling and billing so you can focus on the people you care for.</p>
-          <ol class="fit__steps fit__steps--ruled">
-            <li class="fit__step">
-              <span class="fit__step-num">1</span>
-              <div>
-                <p class="fit__step-title">Apply to lead a practice</p>
-                <p class="fit__step-desc">Tell us about your nursing experience.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">2</span>
-              <div>
-                <p class="fit__step-title">Meet local families</p>
-                <p class="fit__step-desc">We help you connect with families looking for care.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">3</span>
-              <div>
-                <p class="fit__step-title">Build your team</p>
-                <p class="fit__step-desc">Choose caregivers and guide their work.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">4</span>
-              <div>
-                <p class="fit__step-title">Guide care over time</p>
-                <p class="fit__step-desc">Check in with families and adjust care together.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="fit__card">
-          <img src="assets/fit-nurses.jpg" alt="A nurse in scrubs holding a patient's hand" class="fit__card-img fit__card-img--flat" />
-          <p class="fit__card-label">What's included</p>
-          <ul class="fit__features fit__features--four">
-            <li class="fit__feature"><img src="assets/icon-account-child-invert.svg" alt="" />Family introductions</li>
-            <li class="fit__feature"><img src="assets/icon-phone-in-talk.svg" alt="" />Caregiver recruiting</li>
-            <li class="fit__feature"><img src="assets/icon-attach-money.svg" alt="" />Scheduling, billing, and payroll</li>
-            <li class="fit__feature"><img src="assets/icon-assured-workload.svg" alt="" />Compliance, credentialing</li>
-          </ul>
-          <p class="fit__who"><strong>Who we're looking for:</strong> Experienced registered nurses who want to lead a team and build lasting relationships with families.</p>
-          <a href="#waitlist-form" class="btn btn--brown fit__cta" data-pick-role="nurse">Apply to be a founding nurse</a>
-        </div>
-      </div>
-
-      <div class="fit__panel" role="tabpanel" id="fit-panel-caregivers" aria-labelledby="fit-tab-caregivers" hidden>
-        <div class="fit__content">
-          <h3 class="fit__heading">Caregiving, with a nurse <em>in your corner.</em></h3>
-          <p class="fit__lede">Work with a registered nurse who knows the people you care for. Share what you notice, ask questions and learn together.</p>
-          <ol class="fit__steps fit__steps--ruled">
-            <li class="fit__step">
-              <span class="fit__step-num">1</span>
-              <div>
-                <p class="fit__step-title">Join the waitlist</p>
-                <p class="fit__step-desc">Tell us about your caregiving experience.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">2</span>
-              <div>
-                <p class="fit__step-title">Meet your nurse</p>
-                <p class="fit__step-desc">Talk through the care plan and ask questions.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">3</span>
-              <div>
-                <p class="fit__step-title">Get to know each person</p>
-                <p class="fit__step-desc">Learn their routines and how they like things done.</p>
-              </div>
-            </li>
-            <li class="fit__step">
-              <span class="fit__step-num">4</span>
-              <div>
-                <p class="fit__step-title">Keep learning</p>
-                <p class="fit__step-desc">Get feedback and guidance from your nurse.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="fit__card">
-          <img src="assets/fit-caregivers.jpg" alt="A caregiver embracing an older woman" class="fit__card-img fit__card-img--flat" />
-          <p class="fit__card-label">What's included</p>
-          <ul class="fit__features fit__features--four">
-            <li class="fit__feature"><img src="assets/icon-psychology-alt.svg" alt="" />A nurse mentor</li>
-            <li class="fit__feature"><img src="assets/icon-category.svg" alt="" />On-the-job training and skill-building</li>
-            <li class="fit__feature"><img src="assets/icon-conversion-path.svg" alt="" />Opportunities to grow</li>
-            <li class="fit__feature"><img src="assets/icon-handshake.svg" alt="" />Relationship-based work</li>
-          </ul>
-          <p class="fit__who"><strong>Who it's for:</strong> Caregivers and aides who want to do their best work, keep learning, and build a future in care.</p>
-          <a href="#waitlist-form" class="btn btn--brown fit__cta" data-pick-role="caregiver">Join the caregiver waitlist</a>
-        </div>
-      </div>
-      </div><!-- /.fit__panels -->
     </div>
   </section>
 
@@ -466,103 +349,12 @@
     </div>
   </section>
 
-  <!-- WAITLIST -->
-  <section class="waitlist" id="waitlist">
-    <div class="reveal">
-      <img src="assets/heirloom-icon.svg" alt="" class="waitlist__mark" />
-      <h2 class="waitlist__title">Nurse-led care at home.<br /> <em>Join our team.</em></h2>
-    </div>
-
-    <form class="waitlist__card reveal" id="waitlist-form" novalidate>
-      <fieldset class="waitlist__roles">
-        <legend class="visually-hidden">I am</legend>
-        <span class="waitlist__roles-pill" aria-hidden="true"></span>
-        <label class="waitlist__role"><input type="radio" name="role" value="nurse" checked /><span>I'm a nurse</span></label>
-        <label class="waitlist__role"><input type="radio" name="role" value="caregiver" /><span>I'm a caregiver</span></label>
-      </fieldset>
-
-      <!-- Fields per the content doc's waitlist spec. data-roles = which audiences see a field;
-           DOM order is arranged so each role's set pairs up cleanly in the two-column grid. -->
-      <div class="waitlist__fields">
-        <div class="waitlist__field">
-          <label class="waitlist__label" for="wl-name">Name</label>
-          <input class="waitlist__input" id="wl-name" name="name" type="text" autocomplete="name" required />
-        </div>
-        <div class="waitlist__field">
-          <label class="waitlist__label" for="wl-email">Email</label>
-          <input class="waitlist__input" id="wl-email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="waitlist__field">
-          <label class="waitlist__label" for="wl-phone">Phone <small>(optional)</small></label>
-          <input class="waitlist__input" id="wl-phone" name="phone" type="tel" autocomplete="tel" />
-        </div>
-        <div class="waitlist__field" data-roles="caregiver">
-          <label class="waitlist__label" for="wl-location">ZIP / location</label>
-          <input class="waitlist__input" id="wl-location" name="location" type="text" autocomplete="postal-code" required />
-        </div>
-
-        <div class="waitlist__field" data-roles="nurse">
-          <label class="waitlist__label" for="wl-license">License type</label>
-          <select class="waitlist__input" id="wl-license" name="license" required>
-            <option value="">Select…</option>
-            <option>RN</option>
-            <option>BSN, RN</option>
-            <option>NP / APRN</option>
-            <option>LPN / LVN</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="waitlist__field" data-roles="nurse">
-          <label class="waitlist__label" for="wl-states">State(s) licensed</label>
-          <input class="waitlist__input" id="wl-states" name="states" type="text" placeholder="e.g. CA, NY" required />
-        </div>
-        <div class="waitlist__field" data-roles="nurse">
-          <label class="waitlist__label" for="wl-years">Years of experience <small>(optional)</small></label>
-          <select class="waitlist__input" id="wl-years" name="years">
-            <option value="">Select…</option>
-            <option>Less than 2 years</option>
-            <option>2–5 years</option>
-            <option>5–10 years</option>
-            <option>10+ years</option>
-          </select>
-        </div>
-
-        <div class="waitlist__field" data-roles="caregiver">
-          <label class="waitlist__label" for="wl-experience">Caregiving experience <small>(optional)</small></label>
-          <select class="waitlist__input" id="wl-experience" name="experience">
-            <option value="">Select…</option>
-            <option>New to caregiving</option>
-            <option>Less than 1 year</option>
-            <option>1–3 years</option>
-            <option>3–5 years</option>
-            <option>5+ years</option>
-          </select>
-        </div>
-        <div class="waitlist__field" data-roles="caregiver">
-          <label class="waitlist__label" for="wl-certs">Certifications <small>(optional)</small></label>
-          <input class="waitlist__input" id="wl-certs" name="certifications" type="text" placeholder="e.g. CNA, HHA" />
-        </div>
-      </div>
-
-      <div class="waitlist__hp" aria-hidden="true">
-        <label for="wl-website">Website</label>
-        <input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-      </div>
-
-      <div class="waitlist__submit">
-        <button type="submit" class="btn btn--brown btn--full"><span data-role-cta>Apply to become a founding nurse</span></button>
-        <p class="waitlist__error" role="alert" hidden>We couldn't save your details. Please try again.</p>
-      </div>
-
-      <div class="waitlist__success" role="status" hidden>
-        <img src="assets/heirloom-icon.svg" alt="" />
-        <p class="waitlist__success-title">Thank you. <em>We've received your details.</em></p>
-        <p class="waitlist__note">We'll reach out as Heirloom launches near you.</p>
-      </div>
-    </form>
-
+  <section class="care-start">
+    <h2 class="fit__title">What would make <em>your day easier?</em></h2>
+    <p>Tell us a little about yourself and the kind of help you have in mind.</p>
+    <a href="https://app.heirloomhealth.com/start/you" class="btn btn--brown" data-cta="closing">Find care at home</a>
   </section>
-
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -577,9 +369,8 @@
           <p class="footer__col-title">Navigate</p>
           <div class="footer__col-links">
             <a href="#hiw">How It Works</a>
-            <a href="#fit" data-fit-tab="families">For Families</a>
-            <a href="#fit" data-fit-tab="nurses">For Nurses</a>
-            <a href="#fit" data-fit-tab="caregivers">For Caregivers</a>
+            <a href="#fit">For families</a>
+            <a href="careers.html">Nurses &amp; caregivers</a>
           </div>
         </div>
         <div class="footer__col">
