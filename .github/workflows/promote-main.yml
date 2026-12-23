@@ -12,8 +12,9 @@ on:
         required: false
         default: ""
       reason:
-        description: Why (shows in the run summary)
-        required: true
+        description: What is going live (optional, shows in the run summary)
+        required: false
+        default: ""
 
 concurrency:
   group: promote
