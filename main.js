@@ -71,150 +71,152 @@
     revealEls.forEach(el  => observer.observe(el));
     staggerEls.forEach(el => observer.observe(el));
 
-    // ── "See what fits you" tabs ──────────────────────────
-    // A tab only activates once its panel exists (aria-controls → element).
-    const fitTabList   = document.querySelector('.fit__tabs');
-    const fitIndicator = document.querySelector('.fit__tabs-indicator');
-    const fitTabs      = [...document.querySelectorAll('.fit__tab')];
-    const fitPanelOf   = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
-    const fitPanels    = fitTabs.map(fitPanelOf).filter(Boolean);
-    const fitReduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const fitEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
-    let fitCurrent = fitTabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
-    let fitSwapId = 0;
+    // Professional paths and application form are only present on careers.html.
+    if (document.querySelector('.waitlist__card')) {
+      const fitTabList   = document.querySelector('.fit__tabs');
+      const fitIndicator = document.querySelector('.fit__tabs-indicator');
+      const fitTabs      = [...document.querySelectorAll('.fit__tab')];
+      const fitPanelOf   = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+      const fitPanels    = fitTabs.map(fitPanelOf).filter(Boolean);
+      const fitReduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const fitEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      let fitCurrent = fitTabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      let fitSwapId = 0;
 
-    const moveFitIndicator = () => {
-      const tab = fitTabs[fitCurrent];
-      fitIndicator.style.width = tab.offsetWidth + 'px';
-      fitIndicator.style.height = tab.offsetHeight + 'px';
-      fitIndicator.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
-    };
-
-    const selectFitTab = (tab) => {
-      const i = fitTabs.indexOf(tab);
-      const panel = fitPanelOf(tab);
-      if (!panel || i === fitCurrent) return;
-
-      const dir = i > fitCurrent ? 1 : -1;   // slide toward the direction of travel
-      const outgoing = fitPanelOf(fitTabs[fitCurrent]);
-      const swapId = ++fitSwapId;
-      fitCurrent = i;
-
-      fitTabs.forEach(t => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-      });
-      moveFitIndicator();
-
-      const showIncoming = () => {
-        if (swapId !== fitSwapId) return;    // a newer click took over
-        fitPanels.forEach(p => {
-          p.getAnimations().forEach(a => a.cancel());
-          p.hidden = p !== panel;
-        });
-        if (fitReduceMotion.matches) return;
-        panel.animate(
-          [{ opacity: 0, transform: `translateX(${dir * 48}px)` }, { opacity: 1, transform: 'none' }],
-          { duration: 450, easing: fitEase }
-        );
+      const moveFitIndicator = () => {
+        const tab = fitTabs[fitCurrent];
+        fitIndicator.style.width = tab.offsetWidth + 'px';
+        fitIndicator.style.height = tab.offsetHeight + 'px';
+        fitIndicator.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
       };
 
-      if (fitReduceMotion.matches || outgoing.hidden) return showIncoming();
-      outgoing.getAnimations().forEach(a => a.cancel());
-      outgoing.animate(
-        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 48}px)` }],
-        { duration: 180, easing: 'ease-in', fill: 'forwards' }
-      ).onfinish = showIncoming;
-    };
+      const selectFitTab = (tab) => {
+        const i = fitTabs.indexOf(tab);
+        const panel = fitPanelOf(tab);
+        if (!panel || i === fitCurrent) return;
 
-    fitTabList.classList.add('has-indicator');
-    moveFitIndicator();
-    requestAnimationFrame(() => fitTabList.classList.add('is-ready'));
-    document.fonts.ready.then(moveFitIndicator);
-    window.addEventListener('resize', moveFitIndicator, { passive: true });
-
-    fitTabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => selectFitTab(tab));
-      tab.addEventListener('keydown', (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!step) return;
-        const next = fitTabs[(i + step + fitTabs.length) % fitTabs.length];
-        next.focus();
-        selectFitTab(next);
-      });
-    });
-
-    // ── Waitlist form ─────────────────────────────────────
-    const waitlist        = document.querySelector('.waitlist__card');
-    const waitlistAlt     = document.querySelector('.waitlist__alt');
-    const waitlistCta     = waitlist.querySelector('[data-role-cta]');
-    const waitlistSuccess = waitlist.querySelector('.waitlist__success');
-    const waitlistError   = waitlist.querySelector('.waitlist__error');
-    const WAITLIST_CTA = {
-      nurse:     'Apply to become a founding nurse',
-      caregiver: 'Join the caregiver waitlist',
-    };
-
-    const applyWaitlistRole = () => {
-      const role = waitlist.elements.role.value;
-      waitlistCta.textContent = WAITLIST_CTA[role];
-      // Show only this audience's fields; disabling the rest keeps their
-      // `required` from blocking submit and leaves them out of the payload.
-      waitlist.querySelectorAll('[data-roles]').forEach(field => {
-        const on = field.dataset.roles.split(' ').includes(role);
-        field.hidden = !on;
-        field.querySelectorAll('input, select, textarea').forEach(el => { el.disabled = !on; });
-      });
-      if (waitlistAlt) waitlistAlt.hidden = role === 'nurse';
-    };
-    waitlist.addEventListener('change', (e) => {
-      if (e.target.name === 'role') applyWaitlistRole();
-    });
-    // Footer links with data-fit-tab scroll to the fit section and activate the right tab
-    document.querySelectorAll('[data-fit-tab]').forEach(link => {
-      link.addEventListener('click', () => {
-        const tab = document.getElementById(`fit-tab-${link.dataset.fitTab}`);
-        if (tab) tab.click();
-      });
-    });
-
-    // Any link with data-pick-role (panel CTAs, "Are you a nurse?") jumps to the form with that role chosen
-    document.querySelectorAll('[data-pick-role]').forEach(link => {
-      link.addEventListener('click', () => {
-        waitlist.querySelector(`input[value="${link.dataset.pickRole}"]`).checked = true;
+        const dir = i > fitCurrent ? 1 : -1;   // slide toward the direction of travel
+        const outgoing = fitPanelOf(fitTabs[fitCurrent]);
+        const swapId = ++fitSwapId;
+        fitCurrent = i;
+        const role = tab.id === 'fit-tab-nurses' ? 'nurse' : 'caregiver';
+        waitlist.elements.role.value = role;
         applyWaitlistRole();
-      });
-    });
-    applyWaitlistRole();
 
-    const WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwHY3bHcAmgee2vbWPCwCEm9xpfaQ627PSbOvs86Axy_X_WeeJ2m40Hf1riB3osLc1o/exec';
-
-    waitlist.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!waitlist.reportValidity()) return;
-      const submitBtn = waitlist.querySelector('[type="submit"]');
-      submitBtn.disabled = true;
-      waitlistError.hidden = true;
-      try {
-        const response = await fetch(WAITLIST_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(Object.fromEntries(new FormData(waitlist))),
+        fitTabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
         });
-        const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error('save failed');
-      } catch (err) {
-        submitBtn.disabled = false;
-        waitlistError.hidden = false;
-        return;
-      }
-      const role = new FormData(waitlist).get('role');
-      track('waitlist_submit', { role: ['nurse', 'caregiver'].includes(role) ? role : 'other' });
-      waitlist.classList.add('is-sent');
-      waitlistSuccess.hidden = false;
-      if (waitlistAlt) waitlistAlt.hidden = true;
-    });
+        moveFitIndicator();
+
+        const showIncoming = () => {
+          if (swapId !== fitSwapId) return;    // a newer click took over
+          fitPanels.forEach(p => {
+            p.getAnimations().forEach(a => a.cancel());
+            p.hidden = p !== panel;
+          });
+          if (fitReduceMotion.matches) return;
+          panel.animate(
+            [{ opacity: 0, transform: `translateX(${dir * 48}px)` }, { opacity: 1, transform: 'none' }],
+            { duration: 450, easing: fitEase }
+          );
+        };
+
+        if (fitReduceMotion.matches || outgoing.hidden) return showIncoming();
+        outgoing.getAnimations().forEach(a => a.cancel());
+        outgoing.animate(
+          [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 48}px)` }],
+          { duration: 180, easing: 'ease-in', fill: 'forwards' }
+        ).onfinish = showIncoming;
+      };
+
+      fitTabList.classList.add('has-indicator');
+      moveFitIndicator();
+      requestAnimationFrame(() => fitTabList.classList.add('is-ready'));
+      document.fonts.ready.then(moveFitIndicator);
+      window.addEventListener('resize', moveFitIndicator, { passive: true });
+
+      fitTabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => selectFitTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (!step) return;
+          const next = fitTabs[(i + step + fitTabs.length) % fitTabs.length];
+          next.focus();
+          selectFitTab(next);
+        });
+      });
+
+      // ── Waitlist form ─────────────────────────────────────
+      const waitlist        = document.querySelector('.waitlist__card');
+      const waitlistAlt     = document.querySelector('.waitlist__alt');
+      const waitlistCta     = waitlist.querySelector('[data-role-cta]');
+      const waitlistSuccess = waitlist.querySelector('.waitlist__success');
+      const waitlistError   = waitlist.querySelector('.waitlist__error');
+      const WAITLIST_CTA = {
+        nurse:     'Apply to become a founding nurse',
+        caregiver: 'Join the caregiver waitlist',
+      };
+
+      const applyWaitlistRole = () => {
+        const role = waitlist.elements.role.value;
+        waitlistCta.textContent = WAITLIST_CTA[role];
+        // Show only this audience's fields; disabling the rest keeps their
+        // `required` from blocking submit and leaves them out of the payload.
+        waitlist.querySelectorAll('[data-roles]').forEach(field => {
+          const on = field.dataset.roles.split(' ').includes(role);
+          field.hidden = !on;
+          field.querySelectorAll('input, select, textarea').forEach(el => { el.disabled = !on; });
+        });
+        if (waitlistAlt) waitlistAlt.hidden = role === 'nurse';
+      };
+      waitlist.addEventListener('change', (e) => {
+        if (e.target.name !== 'role') return;
+        applyWaitlistRole();
+        selectFitTab(document.getElementById('fit-tab-' + e.target.value + 's'));
+      });
+      document.querySelectorAll('[data-pick-role]').forEach(link => {
+        link.addEventListener('click', () => {
+          waitlist.querySelector(`input[value="${link.dataset.pickRole}"]`).checked = true;
+          applyWaitlistRole();
+        });
+      });
+      const initialRole = waitlist.elements.role.value;
+      selectFitTab(document.getElementById('fit-tab-' + initialRole + 's'));
+      applyWaitlistRole();
+
+      const WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwHY3bHcAmgee2vbWPCwCEm9xpfaQ627PSbOvs86Axy_X_WeeJ2m40Hf1riB3osLc1o/exec';
+
+      waitlist.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!waitlist.reportValidity()) return;
+        const submitBtn = waitlist.querySelector('[type="submit"]');
+        submitBtn.disabled = true;
+        waitlistError.hidden = true;
+        try {
+          const response = await fetch(WAITLIST_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.fromEntries(new FormData(waitlist))),
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error('save failed');
+        } catch (err) {
+          submitBtn.disabled = false;
+          waitlistError.hidden = false;
+          return;
+        }
+        const role = new FormData(waitlist).get('role');
+        track('waitlist_submit', { role: ['nurse', 'caregiver'].includes(role) ? role : 'other' });
+        waitlist.classList.add('is-sent');
+        waitlistSuccess.querySelector('.waitlist__note').textContent = role === 'caregiver'
+          ? "We'll contact you when there's an opening in your area."
+          : "We'll be in touch about your application.";
+        waitlistSuccess.hidden = false;
+        if (waitlistAlt) waitlistAlt.hidden = true;
+      });
+    }
 
     // ── Mobile nav overlay ────────────────────────────────
     const burger = document.querySelector('.nav__burger');
