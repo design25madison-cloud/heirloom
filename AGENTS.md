@@ -84,6 +84,13 @@ From the command line:
 gh workflow run promote-main.yml -f reason="what is going live"
 ```
 
+**Agents: always log what you release.** The reason is optional so that people
+can promote with one click, but an agent should give one every time. Say what
+is going live, with pull request numbers, and who approved it by role, for
+example `reason="New hero photo (#32), approved by the design lead"`. It shows
+in the run's summary. If you promote by hand, put the same note in a comment on
+the pull request. Both are public.
+
 **Fallback:** the promote workflow has successfully promoted releases that
 change `.github/workflows/`. If GitHub ever refuses one (the run's error says
 the workflow token may not touch workflow files), promote by hand with a
